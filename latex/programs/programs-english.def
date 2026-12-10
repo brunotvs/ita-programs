@@ -1,4 +1,6 @@
 \addto\captionsenglish{%
+	\def\@ENG{Graduation}
+	%
 	\def\ENG@AER{Aeronautical Engineering}
 	\def\ENG@AER@@{\empty}
 	%
@@ -73,12 +75,12 @@
 	\def\MP@PROFNIT{Intellectual Property and Technology Transfer for Innovation}
 	\def\MP@PROFNIT@@{\empty}
 	%
-	\def\@PE{Specialization}
+	\def\@PE{Specialization Course}
 	%
 	\def\PE@Safety{Aviation Safety and Continuing Airworthiness}
 	\def\PE@Safety@@{\empty}
 	%
-	\def\@CE{Specialization}
+	\def\@CE{Specialization Course}
 	%
 	\def\CE@AAE{Electromagnetic Environment Analysis}
 	\def\CE@AAE@@{\empty}
