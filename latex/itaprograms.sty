@@ -1,0 +1,30 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{itaprograms}
+
+\DeclareDocumentCommand{\program}{m m O{@}}{
+	\@ifundefined{#1@#2}{\ClassError{ita}{There is no programm named #1-#2}{Check available programs}}{}
+	\@ifundefined{#1@#2@#3}{\ClassError{ita}{Invalid area for the program #1-#2 - area #3}{
+			Check your program areas. Command usage \\program\{XX\}\{SIGLA\}\{AREA\}
+		}}{}
+
+
+	\def\@workcourse{\@nameuse{@#1}}
+	\def\@workprogram{\@nameuse{#1@#2}}
+	\def\@workarea{\@nameuse{#1@#2@#3}}
+}
+
+\AtEndPreamble{
+	\@ifpackageloaded{babel}{}
+	{
+		\RequirePackage{babel}
+	}%
+
+
+	\@for\ita@lang:=\bbl@loaded\do{%
+		\makeatletter
+		\InputIfFileExists{programs/programs-\ita@lang.def}{}{}%
+		\makeatother
+	}%
+
+}
+
